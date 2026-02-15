@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santino Tomas Dorado | Junior Cybersecurity Analyst | Backend Security Specialist</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Santino Tomas Dorado - Junior Cybersecurity Analyst y Backend Developer especializado en seguridad de APIs, desarrollo con TypeScript, Node.js, Python y detección de vulnerabilidades. Portfolio profesional.">
+    <meta name="keywords" content="cybersecurity analyst, backend security, OWASP, penetration testing, API security, TypeScript, Node.js, Python, MongoDB, PostgreSQL, JWT, OAuth, secure coding, vulnerability assessment, threat detection, Santino Dorado">
+    <meta name="author" content="Santino Tomas Dorado">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Santino Tomas Dorado | Cybersecurity Analyst Portfolio">
+    <meta property="og:description" content="Backend Security Specialist enfocado en desarrollo seguro de APIs y detección de vulnerabilidades.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-red': '#ff9f1c',
+                        'cyber-red-light': '#f5f1ed',
+                        'cyber-dark': '#0a0a0a',
+                        'cyber-darker': '#050505',
+                    },
+                    fontFamily: {
+                        'mono': ['Space Mono', 'monospace'],
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            cursor: none;
+        }
+        
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #dc2626;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ef4444;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+        }
+        
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch-skew 3s infinite;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #dc2626;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #ef4444;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(60px, 9999px, 34px, 0); }
+            40% { clip: rect(80px, 9999px, 55px, 0); }
+            60% { clip: rect(12px, 9999px, 77px, 0); }
+            80% { clip: rect(90px, 9999px, 23px, 0); }
+            100% { clip: rect(48px, 9999px, 67px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 119px, 0); }
+            20% { clip: rect(45px, 9999px, 123px, 0); }
+            40% { clip: rect(89px, 9999px, 133px, 0); }
+            60% { clip: rect(11px, 9999px, 145px, 0); }
+            80% { clip: rect(76px, 9999px, 159px, 0); }
+            100% { clip: rect(35px, 9999px, 171px, 0); }
+        }
+        
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            10% { transform: skew(-0.5deg); }
+            20% { transform: skew(0.5deg); }
+            30% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+        
+        /* Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(220, 38, 38, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(220, 38, 38, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Scan Line Animation */
+        .scan-line {
+            position: fixed;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.6), transparent);
+            top: 0;
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+            z-index: 9998;
+        }
+        
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Terminal Text Effect */
+        .terminal-text::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgb(255, 255, 255); }
+        }
+        
+        .pulse-red {
+            animation: pulse-red 2s infinite;
+        }
+        
+        /* Float Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Fade In Up */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s forwards;
+        }
+    </style>
+</head>
+<body class="bg-cyber-dark text-white font-mono overflow-x-hidden">
+    
+    <!-- Custom Cursors -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <!-- Scan Line -->
+    <div class="scan-line"></div>
+    
+    <!-- Three.js Canvas -->
+    <canvas id="threejs-canvas" class="fixed top-0 left-0 w-full h-full -z-10"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-cyber-dark/80 border-b border-cyber-red/30">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="font-orbitron text-2xl font-bold text-cyber-red hover:text-cyber-red-light transition-colors">
+                &lt;ST/&gt;
+            </a>
+            <div class="flex gap-8 font-orbitron text-sm uppercase tracking-wider">
+                <a href="#about" class="hover:text-cyber-red transition-colors">About</a>
+                <a href="#experience" class="hover:text-cyber-red transition-colors">Experience</a>
+                <a href="#skills" class="hover:text-cyber-red transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-cyber-red transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative grid-bg">
+        <div class="text-center z-10 px-6">
+            <div class="mb-6 text-cyber-red font-orbitron text-sm uppercase tracking-[0.3em] terminal-text">
+                System.out.println("Hello World")
+            </div>
+            <h1 class="glitch font-orbitron font-black text-6xl md:text-8xl lg:text-9xl mb-6" data-text="SANTINO DORADO">
+                SANTINO DORADO
+            </h1>
+            <h2 class="font-orbitron text-2xl md:text-4xl text-cyber-red mb-4 font-bold uppercase tracking-wide">
+                Junior Cybersecurity Analyst
+            </h2>
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8">
+                Backend Security Specialist | Threat Detection | Secure API Development
+            </p>
+            <p class="text-base md:text-lg text-gray-500 max-w-3xl mx-auto mb-12 leading-relaxed">
+                Construyo APIs backend que no solo funcionan, sino que son seguras y escalables. 
+                Mi trabajo no termina cuando el código funciona — termina cuando está blindado contra vulnerabilidades.
+            </p>
+            <div class="flex gap-6 justify-center flex-wrap">
+                <a href="#contact" class="group relative px-8 py-4 bg-cyber-red text-black font-orbitron font-bold uppercase tracking-wider overflow-hidden transition-all hover:scale-105">
+                    <span class="relative z-10">Contáctame</span>
+                    <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                </a>
+                <a href="#experience" class="px-8 py-4 border-2 border-cyber-red text-cyber-red font-orbitron font-bold uppercase tracking-wider hover:bg-cyber-red hover:text-black transition-all">
+                    Ver Experiencia
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="mt-20">
+                <div class="w-6 h-10 border-2 border-cyber-red rounded-full mx-auto flex justify-center">
+                    <div class="w-1 h-3 bg-cyber-red rounded-full mt-2 animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Icons -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-10 text-6xl opacity-20 float" style="animation-delay: 0s;">🔐</div>
+            <div class="absolute top-40 right-20 text-5xl opacity-20 float" style="animation-delay: 1s;">🛡️</div>
+            <div class="absolute bottom-40 left-1/4 text-5xl opacity-20 float" style="animation-delay: 2s;">🔒</div>
+            <div class="absolute bottom-20 right-1/3 text-6xl opacity-20 float" style="animation-delay: 1.5s;">⚡</div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="min-h-screen flex items-center py-20 relative">
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <h2 class="font-orbitron text-5xl md:text-7xl font-black text-cyber-red mb-16 text-center">
+                [ABOUT_ME]
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <p class="text-lg leading-relaxed text-gray-300">
+                        Soy desarrollador backend con especialización en <span class="text-cyber-red font-bold">ciberseguridad</span>. 
+                        Mi enfoque combina desarrollo ágil con mentalidad de seguridad.
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-300">
+                        No espero a que aparezcan vulnerabilidades para solucionarlas — las <span class="text-cyber-red font-bold">prevengo desde el diseño</span>. 
+                        Cada endpoint que creo, cada consulta que escribo, cada autenticación que implemento, la pienso preguntándome: 
+                        <span class="text-cyber-red italic">"¿Cómo podría atacarse esto?"</span>
+                    </p>
+                    <p class="text-lg leading-relaxed text-gray-300">
+                        Escribo código limpio que escala, pero también código que <span class="text-cyber-red font-bold">resiste ataques</span>. 
+                        No es solo hacer que funcione — es hacer que funcione de forma segura, mantenible y a largo plazo.
+                    </p>
+                    
+                    <div class="pt-6">
+                        <h3 class="font-orbitron text-2xl font-bold text-cyber-red mb-4">¿Qué hago?</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-3">
+                                <span class="text-cyber-red text-xl">▹</span>
+                                <span class="text-gray-300">Desarrollo APIs seguras con TypeScript, Node.js, NestJS y Python</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-cyber-red text-xl">▹</span>
+                                <span class="text-gray-300">Implemento autenticación JWT y OAuth 2.0 que realmente protegen datos</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-cyber-red text-xl">▹</span>
+                                <span class="text-gray-300">Aplico OWASP Top 10 para prevenir inyecciones SQL, XSS y CSRF</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-cyber-red text-xl">▹</span>
+                                <span class="text-gray-300">Optimizo bases de datos (PostgreSQL, MongoDB) pensando en seguridad primero</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-cyber-dark/80 border border-cyber-red/30 p-6 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 pulse-red">
+                        <div class="text-4xl mb-3">🎓</div>
+                        <h4 class="font-orbitron font-bold text-cyber-red mb-2">Educación</h4>
+                        <p class="text-sm text-gray-400">Licenciatura en Seguridad Informática</p>
+                        <p class="text-xs text-gray-500 mt-1">Universidad Siglo 21</p>
+                    </div>
+                    <div class="bg-cyber-dark/80 border border-cyber-red/30 p-6 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 pulse-red">
+                        <div class="text-4xl mb-3">📜</div>
+                        <h4 class="font-orbitron font-bold text-cyber-red mb-2">Certificaciones</h4>
+                        <p class="text-sm text-gray-400">Full Stack Developer</p>
+                        <p class="text-xs text-gray-500 mt-1">Backend Java Specialist</p>
+                    </div>
+                    <div class="bg-cyber-dark/80 border border-cyber-red/30 p-6 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 pulse-red">
+                        <div class="text-4xl mb-3">🌍</div>
+                        <h4 class="font-orbitron font-bold text-cyber-red mb-2">Idiomas</h4>
+                        <p class="text-sm text-gray-400">Español (Nativo)</p>
+                        <p class="text-xs text-gray-500 mt-1">Inglés (Profesional)</p>
+                    </div>
+                    <div class="bg-cyber-dark/80 border border-cyber-red/30 p-6 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 pulse-red">
+                        <div class="text-4xl mb-3">💼</div>
+                        <h4 class="font-orbitron font-bold text-cyber-red mb-2">Experiencia</h4>
+                        <p class="text-sm text-gray-400">Startups USA</p>
+                        <p class="text-xs text-gray-500 mt-1">Backend & Security</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="min-h-screen flex items-center py-20 relative grid-bg">
+        <div class="max-w-6xl mx-auto px-6 w-full">
+            <h2 class="font-orbitron text-5xl md:text-7xl font-black text-cyber-red mb-16 text-center">
+                [EXPERIENCE]
+            </h2>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-cyber-red to-transparent"></div>
+                
+                <!-- Timeline Items -->
+                <div class="space-y-16">
+                    <!-- Headstarter AI -->
+                    <div class="relative md:ml-auto md:w-1/2 md:pl-12 fade-in-up">
+                        <div class="absolute left-0 md:left-[-25px] top-4 w-3 h-3 bg-cyber-red rounded-full pulse-red"></div>
+                        <div class="bg-cyber-dark/80 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-orbitron text-2xl font-bold text-white">Software Engineer Fellow</h3>
+                                    <p class="text-cyber-red font-bold">Headstarter AI</p>
+                                </div>
+                                <span class="text-gray-500 text-sm whitespace-nowrap">Jul 2024 - Sep 2024</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">Nueva York, Estados Unidos | Remoto</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Resolución diaria de desafíos algorítmicos aplicando estructuras de datos, teoría de grafos y álgebra lineal</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Desarrollo de proyectos con AI y machine learning para resolver problemas reales</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Colaboración en equipos multidisciplinarios internacionales bajo metodologías ágiles</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Immer -->
+                    <div class="relative md:mr-auto md:w-1/2 md:pr-12 fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="absolute left-0 md:left-auto md:right-[-25px] top-4 w-3 h-3 bg-cyber-red rounded-full pulse-red"></div>
+                        <div class="bg-cyber-dark/80 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-orbitron text-2xl font-bold text-white">Backend Developer</h3>
+                                    <p class="text-cyber-red font-bold">Immer</p>
+                                </div>
+                                <span class="text-gray-500 text-sm whitespace-nowrap">Ene 2024 - Jul 2024</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">Nueva York, Estados Unidos | Remoto - Plataforma de ticketing</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Desarrollo de endpoints RESTful con autenticación JWT y autorización basada en roles usando Node.js y TypeScript</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Implementación de tests unitarios automatizados y pipelines CI/CD para asegurar calidad continua</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Participación activa en seguridad y testing: auditoría de código, prevención de vulnerabilidades</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- No Country -->
+                    <div class="relative md:ml-auto md:w-1/2 md:pl-12 fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="absolute left-0 md:left-[-25px] top-4 w-3 h-3 bg-cyber-red rounded-full pulse-red"></div>
+                        <div class="bg-cyber-dark/80 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-orbitron text-2xl font-bold text-white">Project Manager & Backend Developer</h3>
+                                    <p class="text-cyber-red font-bold">No Country</p>
+                                </div>
+                                <span class="text-gray-500 text-sm whitespace-nowrap">Jul 2024 - Sep 2024</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">Argentina | Remoto - 2 proyectos (8 semanas c/u)</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Backend Team Lead: Lideré equipo de 4 desarrolladores en plataforma de agrotecnología (TypeScript, MongoDB, MVC)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>PM + Dev: Coordiné equipo multidisciplinario de 8 personas para plataforma educativa tipo academia</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Aprendizaje en técnicas de liderazgo, comunicación efectiva y gestión de equipos ágiles</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Freelance -->
+                    <div class="relative md:mr-auto md:w-1/2 md:pr-12 fade-in-up" style="animation-delay: 0.6s;">
+                        <div class="absolute left-0 md:left-auto md:right-[-25px] top-4 w-3 h-3 bg-cyber-red rounded-full pulse-red"></div>
+                        <div class="bg-cyber-dark/80 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="font-orbitron text-2xl font-bold text-white">Frontend Developer</h3>
+                                    <p class="text-cyber-red font-bold">Freelance</p>
+                                </div>
+                                <span class="text-gray-500 text-sm whitespace-nowrap">Ene 2023 - Dic 2023</span>
+                            </div>
+                            <p class="text-gray-400 mb-4">Remoto - Proyectos para múltiples clientes</p>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Desarrollo de páginas web y landing pages para productos e infoproductos</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Diseño de interfaces intuitivas aplicando principios de UX/UI</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-cyber-red mt-1">▹</span>
+                                    <span>Gestión autónoma de proyectos de punta a punta cumpliendo deadlines</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="min-h-screen flex items-center py-20 relative">
+        <div class="max-w-7xl mx-auto px-6 w-full">
+            <h2 class="font-orbitron text-5xl md:text-7xl font-black text-cyber-red mb-16 text-center">
+                [TECH_STACK]
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Languages -->
+                <div class="bg-cyber-dark/60 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="text-4xl">💻</div>
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-red">Lenguajes</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Python</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">TypeScript</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">JavaScript</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Java</span>
+                    </div>
+                </div>
+                
+                <!-- Backend -->
+                <div class="bg-cyber-dark/60 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="text-4xl">⚙️</div>
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-red">Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Node.js</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Express</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">NestJS</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">FastAPI</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">.NET</span>
+                    </div>
+                </div>
+                
+                <!-- Databases -->
+                <div class="bg-cyber-dark/60 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="text-4xl">🗄️</div>
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-red">Bases de Datos</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">PostgreSQL</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">MongoDB</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-sm rounded">MySQL</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Redis</span>
+                    </div>
+                </div>
+                
+                <!-- Security -->
+                <div class="bg-cyber-dark/60 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="text-4xl">🔐</div>
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-red">Seguridad</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">OWASP Top 10</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">JWT</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">OAuth 2.0</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Secure Coding</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Vulnerability Assessment</span>
+                    </div>
+                </div>
+                
+                <!-- DevOps -->
+                <div class="bg-cyber-dark/60 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="text-4xl">🐳</div>
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-red">DevOps</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Docker</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Git</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">CI/CD</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Linux</span>
+                    </div>
+                </div>
+                
+                <!-- Frontend -->
+                <div class="bg-cyber-dark/60 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="text-4xl">🎨</div>
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-red">Frontend & Design</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">React</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">HTML/CSS</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">UX/UI</span>
+                        <span class="px-3 py-1 bg-cyber-red/20 border border-cyber-red text-cyber-red text-sm rounded">Tailwind</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="min-h-screen flex items-center py-20 relative grid-bg">
+        <div class="max-w-4xl mx-auto px-6 w-full text-center">
+            <h2 class="font-orbitron text-5xl md:text-7xl font-black text-cyber-red mb-8">
+                [GET_IN_TOUCH]
+            </h2>
+            <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+                ¿Buscás un desarrollador que piense primero en seguridad? Estoy disponible para posiciones remotas como Junior Cybersecurity Analyst, Backend Security Developer o Full Stack con enfoque en aplicaciones seguras.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <a href="mailto:doradosantinotomas@gmail.com" class="bg-cyber-dark/80 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="text-5xl mb-4">📧</div>
+                    <h3 class="font-orbitron font-bold text-cyber-red mb-2">Email</h3>
+                    <p class="text-gray-400 text-sm break-all">doradosantinotomas@gmail.com</p>
+                </a>
+                
+                <a href="https://github.com/stdorado" target="_blank" rel="noopener" class="bg-cyber-dark/80 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="text-5xl mb-4">💻</div>
+                    <h3 class="font-orbitron font-bold text-cyber-red mb-2">GitHub</h3>
+                    <p class="text-gray-400 text-sm">github.com/stdorado</p>
+                </a>
+                
+                <a href="https://linkedin.com/in/st-dorado" target="_blank" rel="noopener" class="bg-cyber-dark/80 border border-cyber-red/30 p-8 backdrop-blur-sm hover:border-cyber-red transition-all hover:scale-105 group">
+                    <div class="text-5xl mb-4">💼</div>
+                    <h3 class="font-orbitron font-bold text-cyber-red mb-2">LinkedIn</h3>
+                    <p class="text-gray-400 text-sm">linkedin.com/in/st-dorado</p>
+                </a>
+            </div>
+            
+            <a href="mailto:doradosantinotomas@gmail.com" class="inline-block px-12 py-5 bg-cyber-red text-black font-orbitron font-bold text-lg uppercase tracking-wider hover:bg-white transition-all hover:scale-105">
+                Enviar Mensaje
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="border-t border-cyber-red/30 py-8 text-center text-gray-500">
+        <p class="font-orbitron">
+            © 2025 Santino Tomas Dorado. Designed & Built with <span class="text-cyber-red">🔐</span>
+        </p>
+        <p class="text-sm mt-2">
+            <span class="terminal-text">System.exit(0)</span>
+        </p>
+    </footer>
+    
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+        
+        // Three.js Background
+        const canvas = document.getElementById('threejs-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.position.z = 5;
+        
+        // Create particles
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 2000;
+        const posArray = new Float32Array(particlesCount * 3);
+        
+        for (let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 50;
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.03,
+            color: 0xdc2626,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending
+        });
+        
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+        
+        // Create connecting lines
+        const linesGeometry = new THREE.BufferGeometry();
+        const linesMaterial = new THREE.LineBasicMaterial({
+            color: 0xdc2626,
+            transparent: true,
+            opacity: 0.1
+        });
+        
+        // Animation
+        let mouseX = 0;
+        let mouseY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            particlesMesh.rotation.y += 0.001;
+            particlesMesh.rotation.x += 0.0005;
+            
+            // Mouse interaction
+            particlesMesh.rotation.x += mouseY * 0.0001;
+            particlesMesh.rotation.y += mouseX * 0.0001;
+            
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
